@@ -1,0 +1,404 @@
+/* A desktop workspace: the window itself never scrolls. */
+html,
+body,
+#app {
+  height: 100%;
+  overflow: hidden;
+}
+#app {
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  padding: 16px 28px;
+  flex: none;
+}
+.brand-icon {
+  width: 44px;
+  height: 44px;
+}
+.local-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-right: 14px;
+}
+.header-actions {
+  align-items: center;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+}
+.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 32px;
+  padding: 23px 28px 18px;
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.link-entry,
+.options {
+  min-width: 0;
+}
+label {
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+textarea {
+  height: 91px;
+  min-height: 0;
+  resize: none;
+  line-height: 1.7;
+}
+.input-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+}
+.input-bottom > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.import {
+  margin: 0;
+  min-height: 28px;
+  padding: 3px 0;
+  font-size: 11px;
+}
+.import svg {
+  width: 15px;
+  height: 15px;
+}
+.folder-input {
+  height: 39px;
+}
+fieldset {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  margin: 13px 0 16px;
+  padding: 0;
+  position: relative;
+}
+legend {
+  float: left;
+  margin: 0 3px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 24px;
+  font-weight: 400;
+}
+.check {
+  min-height: 24px;
+  margin: 0;
+  gap: 7px;
+  font-size: 12px;
+}
+.check input {
+  width: 15px;
+  height: 15px;
+}
+.start-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.start-actions > span {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+button.primary,
+button.stop {
+  width: auto;
+  min-width: 180px;
+  min-height: 40px;
+  font-size: 12px;
+}
+.workspace {
+  flex: 1;
+  min-height: 0;
+  padding: 21px 28px 12px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.section-head {
+  margin-bottom: 20px;
+  flex: none;
+}
+.section-head h2 {
+  font-size: 15px;
+}
+.empty {
+  flex: 1;
+  min-height: 0;
+  margin: 0 0 14px;
+  border-style: solid;
+  border-color: #2b313d;
+}
+.empty-icon {
+  margin-bottom: 12px;
+}
+.empty-icon svg {
+  width: 38px;
+  height: 38px;
+}
+.empty h3 {
+  font-size: 19px;
+}
+.empty p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+#progress-area {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto auto minmax(0, 1fr);
+  column-gap: 32px;
+}
+.queue-head {
+  grid-column: 1;
+  grid-row: 1;
+  margin-bottom: 12px;
+}
+.queue-head h3 {
+  font-size: 20px;
+}
+#overall {
+  grid-column: 1;
+  grid-row: 2;
+}
+.counts {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 11px 0 5px;
+  font-size: 11px;
+}
+#excluded {
+  grid-column: 1;
+  grid-row: 4;
+  font-size: 10px;
+}
+.estimate {
+  grid-column: 1;
+  grid-row: 5;
+  margin-top: 13px;
+  padding: 13px 0;
+  gap: 4px;
+}
+.estimate strong {
+  font-size: 20px;
+}
+.estimate > span:last-child {
+  font-size: 10px;
+}
+.current {
+  grid-column: 1;
+  grid-row: 6;
+  padding: 13px 0 10px;
+  min-height: 0;
+}
+.current > strong {
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+.file-heading {
+  margin-bottom: 7px;
+}
+.transfer {
+  font-size: 10px;
+  margin-top: 7px;
+}
+.links-panel {
+  grid-column: 2;
+  grid-row: 1 / 7;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  padding-left: 30px;
+}
+.list-head {
+  border: 0;
+  padding: 0 0 10px;
+  flex: none;
+  min-height: 26px;
+}
+.list-head h3 {
+  font-size: 12px;
+}
+.queue {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  margin: 0 0 12px;
+}
+.queue li {
+  gap: 12px;
+  padding: 12px 0;
+}
+.queue .url {
+  font-size: 11px;
+}
+.row-count {
+  font-size: 10px;
+}
+.row-state {
+  font-size: 10px;
+}
+details {
+  flex: none;
+  padding-top: 9px;
+}
+summary {
+  min-height: 24px;
+  font-size: 11px;
+}
+details[open] {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 9px;
+  z-index: 3;
+  padding: 12px 16px;
+  background: #1c2028;
+  border: 1px solid #414b5e;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px #0005;
+}
+#messages {
+  max-height: 140px;
+  margin-top: 8px;
+}
+footer {
+  flex: none;
+  padding: 7px 28px;
+  font-size: 10px;
+}
+footer button {
+  min-height: 28px;
+}
+#notice {
+  flex: none;
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  font-size: 11px;
+}
+@media (max-height: 740px) {
+  .topbar {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .setup {
+    padding-top: 17px;
+    padding-bottom: 13px;
+  }
+  textarea {
+    height: 78px;
+  }
+  fieldset {
+    margin-top: 10px;
+    margin-bottom: 12px;
+  }
+  .workspace {
+    padding-top: 16px;
+  }
+  .section-head {
+    margin-bottom: 14px;
+  }
+  .estimate {
+    padding: 10px 0;
+    margin-top: 10px;
+  }
+  .estimate strong {
+    font-size: 18px;
+  }
+  .current {
+    padding-top: 10px;
+  }
+  .counts {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 900px) {
+  .local-label,
+  .input-bottom > span,
+  .start-actions > span {
+    display: none;
+  }
+  .setup,
+  #progress-area {
+    gap: 22px;
+  }
+  fieldset {
+    gap: 13px;
+  }
+  .links-panel {
+    padding-left: 20px;
+  }
+  .start-actions {
+    justify-content: flex-end;
+  }
+  .queue li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .row-count {
+    display: none;
+  }
+}
+@media (max-height: 650px) {
+  .setup {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+  textarea {
+    height: 65px;
+  }
+  .workspace {
+    padding-top: 12px;
+  }
+  .section-head {
+    margin-bottom: 10px;
+  }
+  .queue-head {
+    margin-bottom: 8px;
+  }
+  .counts {
+    margin-top: 6px;
+    margin-bottom: 0;
+  }
+  .estimate {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 9px 0;
+  }
+  .estimate strong {
+    text-align: right;
+    font-size: 16px;
+  }
+  .estimate > span:last-child {
+    grid-column: 1 / -1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .current {
+    padding-bottom: 0;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "bunkr-harbor-downloader",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "build": "vite build",
+    "tauri": "tauri",
+    "test": "node --test frontend/model.test.js",
+    "engine": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-engine.ps1"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "prettier": "^3.10.2",
+    "vite": "^7.0.0"
+  }
+}

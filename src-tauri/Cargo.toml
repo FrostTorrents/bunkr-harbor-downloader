@@ -1,0 +1,23 @@
+[package]
+name = "bunkr-harbor"
+version = "0.2.0"
+description = "A simple Bunkr album and video downloader"
+authors = ["FrostTorrents"]
+license = "GPL-3.0-or-later"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+rfd = "0.15"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_Security"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Local desktop UI events. External URLs are fixed Rust commands.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

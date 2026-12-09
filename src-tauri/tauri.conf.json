@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Bunkr Harbor",
+  "version": "0.2.0",
+  "identifier": "com.frosttorrents.bunkrharbor",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Bunkr Harbor",
+        "width": 1140,
+        "height": 680,
+        "minWidth": 760,
+        "minHeight": 620,
+        "center": true,
+        "theme": "Dark",
+        "backgroundColor": "#121418"
+      }
+    ],
+    "security": {
+      "csp": "default-src \u0027self\u0027; script-src \u0027self\u0027; style-src \u0027self\u0027; img-src \u0027self\u0027 data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "externalBin": ["binaries/bunkr-engine"],
+    "icon": ["icons/icon.ico"],
+    "resources": ["../LICENSE", "../THIRD_PARTY_NOTICES.md", "../licenses/"],
+    "shortDescription": "Batch downloads for Bunkr albums and videos",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}
