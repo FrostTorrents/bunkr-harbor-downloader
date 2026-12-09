@@ -1,4 +1,4 @@
-# Bunkr Harbor — Bunkr Album & Video Downloader
+# Bunkr Harbor - Bunkr Album & Video Downloader
 
 A Windows **Bunkr downloader** built with **Rust and Tauri**, with a dark
 interface for downloading albums, videos, images and other files.
