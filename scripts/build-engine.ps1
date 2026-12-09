@@ -1,7 +1,11 @@
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 if (-not (Test-Path '.venv/Scripts/python.exe')) {
-    py -3 -m venv .venv
+    if ($env:pythonLocation) {
+        & (Join-Path $env:pythonLocation 'python.exe') -m venv .venv
+    } else {
+        py -3 -m venv .venv
+    }
     if ($LASTEXITCODE -ne 0) { throw 'Python environment setup failed.' }
 }
 & .venv/Scripts/python.exe -m pip install -r requirements.txt 'pyinstaller==6.20.0'

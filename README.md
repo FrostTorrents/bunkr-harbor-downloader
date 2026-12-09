@@ -61,7 +61,7 @@ or authentication automation is included. Download only files you may access.
 ## Build from source
 
 Requires Windows x64, Node.js 22+, Rust (MSVC), Visual Studio C++ Build Tools,
-WebView2 and Python 3.11+ for building the bundled engine.
+WebView2 and Python 3.11–3.14 for building the bundled engine.
 
 ```powershell
 npm ci

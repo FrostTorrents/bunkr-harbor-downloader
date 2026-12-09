@@ -9,7 +9,7 @@ Copy-Item -LiteralPath 'LICENSE','THIRD_PARTY_NOTICES.md','README.md' -Destinati
 Copy-Item -LiteralPath 'licenses' -Destination $portableDir -Recurse -Force
 $installer = Get-ChildItem 'src-tauri/target/release/bundle/nsis/*-setup.exe' | Select-Object -First 1
 if (-not $installer) { throw 'Installer not found. Run npm run tauri build.' }
-Copy-Item -LiteralPath $installer.FullName -Destination $releaseDir
+Copy-Item -LiteralPath $installer.FullName -Destination (Join-Path $releaseDir 'Bunkr-Harbor-0.2.0-windows-x64-setup.exe')
 $zipPath = Join-Path $releaseDir 'Bunkr-Harbor-0.2.0-windows-x64-portable.zip'
 Compress-Archive -LiteralPath $portableDir -DestinationPath $zipPath -Force
 $hashes = Get-ChildItem -LiteralPath $releaseDir -File | Where-Object { $_.Extension -in '.exe','.zip' } | ForEach-Object {
